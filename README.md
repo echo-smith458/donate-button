@@ -1,68 +1,217 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Every month widget
 
-## Available Scripts
+## Use
+Add this code at the bottom of your page, just before the `</body>`
+```js
+<script src="https://assets.every.org/every-month/bundle.js"/>
+<every-month-widget/>
+<script>
+   var everyMonthWidget = document.querySelector('every-month-widget');
+    component.setOptions({
+        ...
+    })
+</script>
+```
 
-In the project directory, you can run:
+As a React component
 
-### `yarn start`
+```jsx
+const EveryMonth = () => {
+  const ref = useRef()
+  useEffect(() => {
+    if (ref) ref.current.setOptions({...})
+  }, [])
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+  return (
+    <>
+      <script
+        type="text/javascript"
+        src="https://assets.every.org/every-month/bundle.jss"
+      ></script>
+      <every-month-widget ref={ref} />
+    </>
+  )
+}
+```
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+Add `id="every-month-donate"` to your donate button or link. Remove any other `onClick="..."` or `href="..."`  
+e.g.
+`<a href="/donate">Donate</a>` -> `<a id="every-month-donate">Donate</a>`
 
-### `yarn test`
+## Configure
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+You have to pass a javascript object to configure what we should display in the widget:
 
-### `yarn build`
+```js
+{
+  show: false,
+  language: 'en',
+  mode: 'split_panel' | 'single' // Set type of widget to display
+  currency: 'USD', // Currency to display
+  monthly: {
+    levels: [ // Different choices in monthly donation
+      { amount: '25', bgColor: '#BCD9DD', img: "https://images.unsplash.com/photo-1454425064867-5ba516caf601?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=634&q=80" },
+      { amount: '50', bgColor: '#F4BF86', img:  "https://images.unsplash.com/photo-1558241048-9cd68a14f4ae?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=634&q=80"},
+      { amount: '100', bgColor: '#A0CBFE', img:  "https://images.unsplash.com/photo-1567346325130-4c4167641eb9?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=634&q=80"},
+    ],
+    allowCustom: true, // Allow enter custom amount in monthly donation
+    custom: { bgColor: '#BCD9DD', img: 'https://user-images.githubusercontent.com/36522634/97372531-9b04b180-1892-11eb-9aed-40a8b049d424.jpg'}
+  },
+  oneTime: {
+    levels: [5, 10, 20, 50, 100, 200], // Different choices in one time donation
+    allowCustom: true, // Allow enter custom amount in one time donation
+    bgColor: '#BCD9DD',
+    img: 'https://images.unsplash.com/photo-1543904856-8257e34283d9?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=635&q=80'
+  },
+  // Configure action when the user submit the donation in the widget.
+  // You can pass to us the following parameters to customize it or listen to the callback
+  onSubmit: {
+    charity: 'ffungi',
+    params: {
+      share_info: 1,
+      no_exit: 1,
+    }
+  },
+  // Both ways supported
+  // onSubmit: ({amount, frequency}) => { console.log(amount, frequency)},
+  i18n: {
+    // Different languages of the widget.
+    // The keys used here (en, es) are the keys used to change the language via Attrs or Javascript.
+    // By default we use the key "en".
+    en: {
+      company: {
+        logo: '',
+        name: 'Fungi Foundation',
+        location: 'Santiago, Chile',
+      },
+      monthly: {
+        logo: {
+          header: 'Monthly donation',
+          text: 'on <link>every.org</link>',
+          link: 'https://every.org',
+        },
+        header: 'Support the Fungi!',
+        info: 'Monthy gifts help us focus on our mission and long-term impact.',
+        levels: [
+          {
+            amount: '25',
+            name: 'Mushroom Member',
+            description1: 'As a <bold>Mushroom Member:</bold> You will help us continue to teach and inspire thousands of people about the fantastic world of Fungi.',
+            description2: 'We explore wild places of earth to document Fungi for conservation, habitat protection & livelihoods of those who depend on them'
+          },
+          {
+            amount: '50',
+            name: 'Fungi Lover',
+            description1: 'As a <bold>Fungi Lover:</bold> You will help us explore and document hundreds of species of fungi in some of the oldest Patagonian Temperate Rainforests.',
+            description2: 'We explore wild places of earth to document Fungi for conservation, habitat protection & livelihoods of those who depend on them'
+          },
+          {
+            amount: '100',
+            name: 'Mycelium Expander',
+            description1: 'As a <bold>Mycelium Expander:</bold> you will help us develop the first dynamic map of known ancestral uses of fungi.',
+            description2: 'We explore wild places of earth to document Fungi for conservation, habitat protection & livelihoods of those who depend on them'
+          },
+        ],
+        custom: {
+          label: 'Custom',
+          placeholder: 'Enter amount',
+          description1: "With your support we will promote the 3F's globally to include fungi in language, it is flora, fauna & funga!",
+          description2: 'We explore wild places of earth to document Fungi for conservation, habitat protection & livelihoods of those who depend on them.'
+        },
+        button: 'Donate {{amount}} every month',
+        switch: 'Or make a <action>One Time Donation</action>'
+      },
+      oneTime: {
+        logo: {
+          header: 'One time donation',
+          text: 'on <link>every.org</link>',
+          link: 'https://every.org',
+        },
+        name: 'One time donation',
+        header: 'Your support makes a difference!',
+        info: 'Thank you for supporting the mission of the foundation!',
+        custom: {
+          placeholder: 'Enter custom amount'
+        },
+        description: 'We explore wild places of earth to document Fungi for conservation, habitat protection & livelihoods of those who depend on them',
+        button: 'Donate {{amount}}',
+        switch: 'Or make a <action>Monthly donation</action>'
+      },
+      footer: 'Fungi Foundation uses our trusted partner Every.org, to power donation processing. You will be directed to Every.org to complete your donation.'
+    },
+    es: {
+      company: {
+        logo: '',
+        name: 'Fundación Fungi',
+        location: 'Santiago, Chile',
+      },
+      monthly: {
+        logo: {
+          header: 'Donación mensual',
+          text: 'en <link>every.org</link>',
+          link: 'https://every.org',
+        },
+        header: '¡Apoya los hongos!',
+        info: 'Las ayudas mensuales nos permiten centrarnos en nuestra misión y en el impacto a largo plazo',
+        levels: [
+          {
+            amount: '25',
+            name: 'Miembro hongo',
+            description1: 'Como <bold>Miembro Hongo:</bold> Nos ayudarás a seguir enseñando e inspirando a miles de personas sobre el fantástico mundo de los hongos.',
+            description2: 'Exploramos lugares salvajes de la tierra para documentar los hongos para su conservación, la protección de su hábitat y las formas de vida de las personas que dependen de ellos.'
+          },
+          {
+            amount: '50',
+            name: 'Amante Fungi',
+            description1: 'Como <bold>Amante Fungi:</bold> Nos ayudarás a explorar y documentar especies de hongos en algunos de los más antiguos bosques templados de la Patagonia.',
+            description2: 'Exploramos lugares salvajes de la tierra para documentar los hongos para su conservación, la protección de su hábitat y las formas de vida de las personas que dependen de ellos.'
+          },
+            {
+            amount: '100',
+            name: 'Expansor del micelio',
+            description1: 'Como <bold>Expansor/a del Micelio:</bold> Nos ayudarás a desarrollar el primer mapa dinámico de los usos ancestrales conocidos de los hongos.',
+            description2: 'Exploramos lugares salvajes de la tierra para documentar los hongos para su conservación, la protección de su hábitat y las formas de vida de las personas que dependen de ellos.'
+          },
+        ],
+        custom: {
+          label: 'Personalizado',
+          placeholder: 'Ingrese el monto',
+          description1: 'Con tu aporte promoveremos las 3F a nivel global para incluir a los hongos en el lenguaje, ¡es flora, fauna y funga!',
+          description2: 'Exploramos lugares salvajes de la tierra para documentar los hongos para su conservación, la protección de su hábitat y las formas de vida de las personas que dependen de ellos.'
+        },
+        button: 'Donar {{amount}} cada mes',
+        switch: 'O haga una <action>Donación única</action>'
+      },
+      oneTime: {
+        logo: {
+          header: 'Donación única',
+          text: 'en <link>every.org</link>',
+          link: 'https://every.org',
+        },
+        header: '¡Tu aporte hace la diferencia!',
+        info: '¡Gracias por apoyar la misión de la fundación!',
+        custom: {
+          placeholder: 'Introduzca la cantidad deseada'
+        },
+        description: 'Exploramos lugares salvajes de la tierra para documentar los hongos para su conservación, la protección de su hábitat y las formas de vida de las personas que dependen de ellos.',
+        button: 'Donar {{amount}}',
+        switch: 'O haga una <action>Donación mensual</action>'
+      },
+      footer: 'La Fundacion Fungi usa Every.org como socio de confianza para procesar las donaciones. Serás redireccionado a Every.org para completar la donación.'
+    }
+  }
+}
+```
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+You should pass this options previous initialization of the widget. Also you can change them in runtime. Example:
+ ```js
+    <script>
+      const component = document.querySelector('every-month-widget')
+      component.setOptions({
+          ...
+      })
+      component.show()
+  </script>
+```
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `yarn eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `yarn build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
